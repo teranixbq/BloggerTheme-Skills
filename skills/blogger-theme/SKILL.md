@@ -109,3 +109,7 @@ Start from `templates/starter-theme.xml` in this skill folder for a new theme. R
 - Comments: replies hidden per parent, nested accent line, minimalist, anti-spam plain-text links, no duplicate Post a Comment card.
 - Ads Layout HTML widgets Top/Mid/Last/Sidebar sticky; homepage Top+Sidebar; lazy-load below fold; single lightbox via capture stopPropagation.
 - Full detail: docs/14-theme-rules.md and docs/13-live-blog-findings.md. Read them before building.
+- Install path: Restore can refuse a valid theme generically; Edit HTML paste is the proven fallback. Never claim Blogger proof until saved and rendered on a real blog; audit homepage, post, label, static page, Layout editor, comments with a real reply.
+- Footer and visible credit are base build, not extras. Credit protection/obfuscation remains an owner decision (docs/06); do not implement locked credit or encrypted JS without it.
+- Validator must pass with 0 warnings; mechanically catchable mistakes become validator checks plus tests.
+- Accumulated append-only CSS/JS overrides silently break fixes: grep duplicate selectors/handlers before editing; verify appended CSS is inside the skin CDATA.
