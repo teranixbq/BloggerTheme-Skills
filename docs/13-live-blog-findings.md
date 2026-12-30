@@ -60,3 +60,26 @@ From installing the game theme on a real test blog with fifteen posts, 2026-12-3
 
 - Section geometry only mirrors the page when sections are siblings. A section wrapped in its own div or aside takes the wrapper width in Layout and stacks full width, however the skin declares it. Keep main and sidebar sections as siblings and lay the page out with the same floats the Layout screen reads.
 - Verify every section actually exists in the file before install; a silent failed insertion ships a missing featured slot.
+
+## Defaults learned from the SGeemu live audit (2026-12-30)
+
+### Static pages
+Default: a static page (ordinary page, `/p/...`) has no comments and no Top/Mid/Last ads. The sidebar is optional on pages: keep it only when the page needs it; when the sidebar is removed on a page, its ads go with it. This is a default, not a hard rule — sometimes the sidebar is deliberately removed on pages, sometimes kept.
+
+### Pagination
+Default pagination is Previous / Next. Numbered pagination (1 2 3 4 5 … 10) is the other supported pattern. On the homepage, Load More or Next pagination are also acceptable. Verified live: Blogger ignores `page=`; numbered links need `/search?updated-max=<published of last entry on previous page>&max-results=N` (the `/` path with updated-max returned the same posts). Post pages use Previous/Next with article titles.
+
+### Table of contents
+Default: post pages get an automatic table of contents from H2/H3 headings. Position: after the first image when the post has one, after the title when it does not. Numbered H2 entries, indented bullet H3 entries, minimize toggle. Hide on static pages.
+
+### Layout editor geometry
+Only `b:template-skin` CSS applies in the editor; Blogger's own section/widget styles need `!important`. Sections must be siblings for side-by-side geometry; flex wrappers with explicit widths make the sidebar vertical and flush right, footer split full width, header logo/menu split 48/48 with a gap. Hidden live elements (drawer, search bar, actions) still render in the editor and collapse header height — hide them under `body#layout` and give the header editor padding, or the sub-menu touches the header. Section `min-height` must contain the inner widget card or it protrudes below the section border. Slight right-edge overflow outside the gray base persisted; proportions and order were correct.
+
+### Widgets, menu, labels
+Menu and sub-menu live in one LinkList widget, items named `Parent > Child`; the theme splits them. Never work around ambiguous navigation with session memory: give each section unique labels (e.g. Honor Of Kings Hero vs Arena Of Valor Hero) so the URL carries context. Card label lines read "Menu - Sub Menu", shortened and deduplicated. PopularPosts links use `data:post.url` (`data:post.href` is empty). FeaturedPost: use Blogger default markup (custom includables did not render), selection is lost on Restore, rewrite only the image size path segment to s1600, hero pattern = accent border, badge, CTA aligned with image bottom, flush full-height image with gradient blend. Header logo image must be height-constrained in CSS.
+
+### Comments
+Minimalist compact rows, replies hidden per parent behind "Lihat N balasan", expanded replies nested with a left accent line. Links inside comment bodies become plain text (anti-spam innerlink), including later-loaded comments. Remove the duplicate "Posting Komentar" heading/card and empty form card chrome; keep the compact input.
+
+### Ads, media, icons
+Ad slots are Layout HTML widgets: Top/Mid/Last in the main column, sidebar ad sticky. Homepage: Top + Sidebar only. Post: Top, Mid inside article, Last before comments. Static page: no Top/Mid/Last by default. Slim reserved height (~90px). Lazy-load below-fold images; hero and logo eager. Social/share icons use fa-style codes on the bundled SVG sprite; share buttons icon-only with accessible names. Lightbox: capture image clicks and stop propagation so Blogger's own lightbox does not open a second popup.
