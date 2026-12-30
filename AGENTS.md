@@ -12,3 +12,4 @@ This repository holds agent skills for building Blogger themes. It improves by p
 - Never claim a theme works on Blogger until it has been saved on a real blog. Local validation and live verification are different statuses, and the changelog must say which one applies.
 - Preserve widget and section ids when editing an existing theme unless the change explicitly accepts losing those widgets.
 - Record user-facing changes in `CHANGELOG.md`.
+- Commit messages use Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, or `chore:`, followed by a short imperative summary in English. Example: `feat: add label and search headings to examples`.

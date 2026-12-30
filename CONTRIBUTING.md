@@ -25,3 +25,7 @@ Thanks for helping these skills get better. The most valuable contributions come
 - One topic per pull request.
 - Explain the Blogger behavior behind the change, not only the edit itself.
 - Link the theme or blog where the lesson was learned when you can share it.
+
+## Commit messages
+
+Use Conventional Commits so history stays standardized: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, or `chore:`, followed by a short imperative summary in English.
