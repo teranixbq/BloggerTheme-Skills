@@ -94,3 +94,4 @@ Start from `templates/starter-theme.xml` in this skill folder for a new theme. R
 - Default to vanilla JavaScript in one CDATA block at the end of the body. Use jQuery only when a real component needs it, pinned and deferred, with the reason written down.
 - Bundle open source icons as an inline SVG sprite with only the icons used. No icon font and no CDN. Keep the license note in the theme comment.
 - Prefer solid colors with a written reason over gradient text, glow, and glass everywhere. Minify the shipped CSS and JavaScript and measure the final file size.
+- Plan content entry before building: Layout widgets for static text and images, posts with labels for growing collections. Ship smart fallback demo content so an unfilled widget or empty label section still looks intentional, and document the setup order and label names for the owner.

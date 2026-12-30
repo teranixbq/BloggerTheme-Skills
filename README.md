@@ -70,6 +70,7 @@ The original research notes live in [`docs/`](docs/):
 9. [Typography and Fonts](docs/09-typography-and-fonts.md) — system sans by default, optional open licensed font packs in `fonts/`, and a desktop and mobile type scale.
 10. [Spacing and Layout](docs/10-spacing-and-layout.md) — one spacing scale for padding and margin, and the bugs that make a theme look off.
 11. [Design Rules](docs/11-design-rules.md) — checks learned by building a real game blog theme with owner screenshot review: prototype first, realistic dummy content, navigation, spacing, typography, light and dark mode, icons.
+12. [Layout and Content System](docs/12-layout-content-system.md) — widgets versus posts, smart fallback demo content, label driven homepage sections, and the new blog setup order, from the FlowMinima build.
 
 ## How this repo evolves
 
