@@ -29,3 +29,11 @@ From installing the game theme on a real test blog with fifteen posts, 2026-12-3
 ## Design fidelity
 
 - Compare the live blog against the approved prototype screenshot side by side. Header, sub menu, featured card, list rows, and sidebar must match the prototype structure. A theme that merely works but looks like a different site fails.
+
+## Second live review
+
+- No card inside a card. The post article is one surface; inner Blogger wrappers get no border, padding, or background of their own.
+- The comment form is a Blogger iframe that stays white in dark mode. Invert it in dark mode so the input matches the theme, and verify visually.
+- Sidebar spacing belongs to the section flex column, because each widget renders inside its own wrapper div. Gap on the aside alone leaves boxes touching.
+- The sidebar must survive Layout customization: owner removes Archive, Topics, or PopularPosts, adds another gadget, or reorders them. Test each condition; every widget carries its own box styling and spacing.
+- Footer stays simple: brand, one line, a few links, copyright, credit. No multi column sitemap unless the blog needs it.
