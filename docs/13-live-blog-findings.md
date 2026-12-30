@@ -57,3 +57,6 @@ From installing the game theme on a real test blog with fifteen posts, 2026-12-3
 - Blogger Layout renders sections using the widths and floats declared for section ids in the skin. Declare geometry for every section so the Layout screen mirrors the page: logo left and menu right on top, sub menu full width under them, featured full width, main content left with sidebar on the right, footer areas at the bottom.
 - Name section ids by position and job (headerLogo, headerMenu, subMenu, featuredPost, mainContent, sidebarRight, footerText, footerMenu, footerSocial, footerCredit) because the id is the label the owner sees in Layout.
 - Verify by opening Layout after install and comparing it with the live page shape. Overlapping or stacked sections that do not match the page fail review.
+
+- Section geometry only mirrors the page when sections are siblings. A section wrapped in its own div or aside takes the wrapper width in Layout and stacks full width, however the skin declares it. Keep main and sidebar sections as siblings and lay the page out with the same floats the Layout screen reads.
+- Verify every section actually exists in the file before install; a silent failed insertion ships a missing featured slot.
