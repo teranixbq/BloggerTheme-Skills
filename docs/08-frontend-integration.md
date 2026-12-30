@@ -37,3 +37,13 @@ A Blogger theme is one XML file, but building it is frontend work. The XML holds
 2. Convert areas to sections and widgets, static cards to the Blog loop, and menus to LinkList widgets.
 3. Move CSS into the skin, JavaScript into one CDATA block, and icons into the sprite.
 4. Minify, validate, then test on a throwaway blog.
+
+## Icon animation
+
+Animate icons to explain state, not to decorate. Three patterns cover most themes:
+
+- **Mode toggle:** moon and sun stacked in one button, crossfading with a quarter turn rotation when the theme flips. The icon shows the mode you will get or the mode you are in, consistently.
+- **Hamburger to close:** three bars built from spans, outer bars rotate into an X and the middle bar fades. The drawer slides with a max-height or transform transition at the same duration.
+- **Press feedback:** icon buttons scale slightly on hover and press. Small, fast, and identical across the header.
+
+Keep durations between 200 and 450 milliseconds, use one easing curve, and turn all of it off under `prefers-reduced-motion: reduce`. Light mode and dark mode both get designed headers: a header that stays black in light mode reads as unfinished, so flip the header surface with the theme unless the brand bar is deliberately constant.
