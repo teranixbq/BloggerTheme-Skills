@@ -37,3 +37,9 @@ From installing the game theme on a real test blog with fifteen posts, 2026-12-3
 - Sidebar spacing belongs to the section flex column, because each widget renders inside its own wrapper div. Gap on the aside alone leaves boxes touching.
 - The sidebar must survive Layout customization: owner removes Archive, Topics, or PopularPosts, adds another gadget, or reorders them. Test each condition; every widget carries its own box styling and spacing.
 - Footer stays simple: brand, one line, a few links, copyright, credit. No multi column sitemap unless the blog needs it.
+
+## No hardcoded owner content
+
+- Menu, sub menu, footer text, footer links, credit, logo, and sidebar widget titles come from Layout widgets (Header, LinkList, Text, widget title settings), never hardcoded in XML. The owner edits them in Layout without touching code.
+- JavaScript only adds state, such as the active menu item from the current URL. It never contains the menu items themselves.
+- Ship sensible default widget content where Blogger allows it, and document which Layout widget controls each visible area.
