@@ -167,6 +167,7 @@ body#layout .ad-slot,body#layout .sidebar,body#layout .nav{position:static}
               </article>
             </b:loop>
           <b:else/>
+            <b:if cond='data:view.isLabelSearch'><h1>Label: <data:view.search.label/></h1><b:elseif cond='data:view.isSearch'/><h1>Search results</h1></b:if>
             <b:if cond='data:posts.empty'><div class='article'><h1>Nothing found</h1><p>Try another keyword, or <a expr:href='data:blog.homepageUrl'>see the latest posts</a>.</p></div></b:if>
             <div class='posts'>
               <b:loop values='data:posts' var='post'>
