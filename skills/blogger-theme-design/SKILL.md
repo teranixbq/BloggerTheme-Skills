@@ -72,3 +72,12 @@ Design the look and reading experience of a Blogger theme. Build the XML with th
 - Header pattern for game and news blogs, from media references such as GGWP, ONE Esports, IGN, and Eurogamer: one slim bar, logo left, at most six menu items, icon buttons right for search and dark mode, active item marked with an underline. No large search box in the bar. On mobile the menu collapses behind a hamburger into a drawer that holds the search field and the menu list.
 - Use one spacing scale (4, 8, 12, 16, 24, 32, 48, 64) for every padding and margin. Nothing touches: header to sub menu, sub menu to content, and card to card each get a visible gap from the scale. Watch shorthand resets such as `padding: 12px 0` erasing container padding.
 - Dark mode flips variables, so never use the text color variable as a surface background. A header painted with the ink variable turns white in dark mode. Give fixed dark surfaces their own constant, and screenshot both modes at desktop and mobile widths before delivery.
+
+## Live-audit design rules (2026-12-30)
+- Spacing/padding/margin/sizes first, one scale, nothing touches; Layout mirroring the web is built at the start, not patched later.
+- Prototype images desktop+mobile, light+dark, realistic dummy content before XML.
+- No gradient text/glow/glass defaults; constant colored brand bar allowed; explicit text color every surface; never paint surface with text variable.
+- Contextual sub-menu segmented capsule, one active pill, not a copy of header.
+- Featured hero merged design, card labels "Menu - Sub Menu", thumbnail bottom aligns with date.
+- Social/share fa-style icons on bundled SVG sprite, share icon-only.
+- Comments minimalist compact, hierarchy readable, replies hidden per parent.

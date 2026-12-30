@@ -59,3 +59,9 @@ Make a Blogger theme fast and easy for search engines to understand. Work on the
 - Reserve space for images and ad slots to prevent layout shift.
 - Treat vendor speed claims skeptically: demo scores are usually measured without AdSense. Measure with ads active, on mobile, before claiming a theme is fast.
 - Schema makes a page eligible for rich results; it is not a ranking factor by itself and must match visible content.
+
+## Live-audit performance rules (2026-12-30)
+- Lazy-load below-fold images, hero/logo eager, decoding async, reserve ad/image space against layout shift.
+- Slim ad slots, sticky sidebar ad only, no ads on static pages by default.
+- Bundled SVG icons, no icon font/CDN; system sans default, subset web fonts only when identity needs it.
+- Numbered pagination and ToC must not break crawlable links; comment links plain text anti-spam.

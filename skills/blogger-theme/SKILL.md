@@ -97,3 +97,15 @@ Start from `templates/starter-theme.xml` in this skill folder for a new theme. R
 - Plan content entry before building: Layout widgets for static text and images, posts with labels for growing collections. Ship smart fallback demo content so an unfilled widget or empty label section still looks intentional, and document the setup order and label names for the owner.
 - A Blogger theme is a blog template first, never a landing page with a blog attached. Required core: Blog widget post loop, single post page with comments, label, search, and archive views, static pages, pager, and 404. Homepage hero and collection sections are additions around that core.
 - Customize PopularPosts, Label, and Archive includables; default markup leaks snippets and glued counts into the sidebar. Style the full comments block and test with a real comment. Footer with brand, menu, copyright, and visible credit is part of the base build. Post images open in a lightbox with a close button, never redirect to the raw image URL.
+
+## Live-audit rules (must apply, learned 2026-12-30)
+- Layout editor must draw the page: header split full width with gap, sub-menu full width with gap, featured full width, main left, sidebar right flush, footer split. Only `b:template-skin` applies there; `body#layout` + `!important`; sections siblings; sidebar widgets vertical; hide drawer/search/actions in editor or header collapses; section min-height contains inner widget card.
+- Every visible area editable in Layout, no hardcoded owner content. Menu+sub-menu one LinkList `Parent > Child`; unique labels per section, never session workarounds.
+- FeaturedPost default markup only; selection lost on Restore; hero accent border/badge/CTA aligned/flush image/gradient blend/hi-res size segment.
+- PopularPosts `data:post.url`. Header logo height-constrained.
+- Static page default: no comments, no Top/Mid/Last ads, sidebar optional.
+- Pagination default Previous/Next; numbered supported via `/search?updated-max=...&max-results=N`; homepage may Load More.
+- Automatic ToC on posts after first image else after title; numbered H2, bullet H3, minimize.
+- Comments: replies hidden per parent, nested accent line, minimalist, anti-spam plain-text links, no duplicate Post a Comment card.
+- Ads Layout HTML widgets Top/Mid/Last/Sidebar sticky; homepage Top+Sidebar; lazy-load below fold; single lightbox via capture stopPropagation.
+- Full detail: docs/14-theme-rules.md and docs/13-live-blog-findings.md. Read them before building.
