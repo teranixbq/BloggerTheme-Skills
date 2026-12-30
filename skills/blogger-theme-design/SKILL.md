@@ -62,3 +62,9 @@ Design the look and reading experience of a Blogger theme. Build the XML with th
 - Monetisation tier: ad slots above, mid-article, below, in-feed, and sticky sidebar, each editable from Layout with reserved space so ads do not shift layout.
 - Differentiators by niche: label-driven post types, landing sections, full-width reading mode, bookmarks, reading time, load-more, article components (download card, pros and cons, spoiler).
 - Pick differentiators for the niche instead of shipping everything. Every feature is JavaScript the reader pays for.
+
+## Typography scale and fonts
+
+- Default to the system sans stack. Ship a web font only when the blog identity needs it, from the open licensed packs in the repo `fonts/` folder, with the license kept beside the files.
+- Set headline sizes per breakpoint: featured headline about 34px desktop and 22px mobile, post title about 42px and 27px, row title about 20px and 15px. Desktop sizes pasted onto a phone break the layout.
+- On mobile, shrink the header with the type: smaller logo, icon-only search button, category row that scrolls sideways, and padding that never lets content touch the screen edge.

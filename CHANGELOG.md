@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added frontend integration notes, typography and font guidance, and open licensed font packs (Plus Jakarta Sans and Inter, Latin subset woff2 with licenses). Default remains the system sans stack. Not yet verified on a live Blogger blog.
+
 - Added three example themes (magazine, minimal, recipe) and a template landscape analysis in `docs/07-template-landscape.md`, based on patterns from widely used Blogger themes. No third-party code is included.
 - Restructured the repository: kebab-case doc names, `AGENTS.md`, `CONTRIBUTING.md`, an install script, validator tests, and CI validation.
 
