@@ -68,3 +68,4 @@ Design the look and reading experience of a Blogger theme. Build the XML with th
 - Default to the system sans stack. Ship a web font only when the blog identity needs it, from the open licensed packs in the repo `fonts/` folder, with the license kept beside the files.
 - Set headline sizes per breakpoint: featured headline about 34px desktop and 22px mobile, post title about 42px and 27px, row title about 20px and 15px. Desktop sizes pasted onto a phone break the layout.
 - On mobile, shrink the header with the type: smaller logo, icon-only search button, category row that scrolls sideways, and padding that never lets content touch the screen edge.
+- Ship one navigation bar. A main menu plus a second category bar repeating the same labels is clutter, not structure. Categories belong in the menu, the sidebar topic list, or the article labels, not in a duplicate strip under the header.
