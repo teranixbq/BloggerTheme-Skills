@@ -43,3 +43,11 @@ From installing the game theme on a real test blog with fifteen posts, 2026-12-3
 - Menu, sub menu, footer text, footer links, credit, logo, and sidebar widget titles come from Layout widgets (Header, LinkList, Text, widget title settings), never hardcoded in XML. The owner edits them in Layout without touching code.
 - JavaScript only adds state, such as the active menu item from the current URL. It never contains the menu items themselves.
 - Ship sensible default widget content where Blogger allows it, and document which Layout widget controls each visible area.
+
+## Everything visible is editable in Layout
+
+- Menu, sub menu, featured post, sidebar widgets, footer text, footer menu, footer social media, and credit are all Layout widgets. Nothing the owner might change lives only in XML.
+- Featured post uses the FeaturedPost widget so the owner picks the article in Layout; removing it collapses the slot with no empty gap.
+- Social media is a LinkList widget in the footer; owner adds, removes, or reorders networks without code.
+- Sidebar is optional per widget: owner may run zero, one, or many sidebar gadgets. Test each count.
+- Arrange sections so Blogger Layout mirrors the page: header, menu, sub menu, featured, main, sidebar, footer areas in visual order, each section named by its job. A Layout screen that does not match the page fails review.
