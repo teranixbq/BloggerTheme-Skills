@@ -66,6 +66,7 @@ The original research notes live in [`docs/`](docs/):
 5. [Template Generation Guidelines](docs/05-template-generation-guidelines.md) — rules for generating templates.
 6. [Credit Protection](docs/06-credit-protection-obfuscation.md) — protecting a credit link, and its limits.
 7. [Template Landscape](docs/07-template-landscape.md) — what real Blogger themes teach us: feature tiers, settings-widget architecture, feed-driven widgets, and what to avoid.
+8. [Frontend Integration](docs/08-frontend-integration.md) — CSS architecture, vanilla JavaScript versus jQuery, bundled open source SVG icons, and minification inside one XML file.
 
 ## How this repo evolves
 

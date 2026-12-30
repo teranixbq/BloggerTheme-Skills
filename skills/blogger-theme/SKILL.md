@@ -87,3 +87,10 @@ Start from `templates/starter-theme.xml` in this skill folder for a new theme. R
 - Do not build AMP variants. Blogger never supported AMP officially; build for Core Web Vitals.
 - Never ship encrypted JavaScript or locked credit links. The owner must be able to audit every script in the theme.
 - Delivery includes backup instructions, a list of what an update removes and what survives, and an honest verification status.
+
+## Frontend layers inside the XML
+
+- Build the design as plain HTML and CSS first, review desktop and mobile screenshots, then convert to sections and widgets.
+- Default to vanilla JavaScript in one CDATA block at the end of the body. Use jQuery only when a real component needs it, pinned and deferred, with the reason written down.
+- Bundle open source icons as an inline SVG sprite with only the icons used. No icon font and no CDN. Keep the license note in the theme comment.
+- Prefer solid colors with a written reason over gradient text, glow, and glass everywhere. Minify the shipped CSS and JavaScript and measure the final file size.
