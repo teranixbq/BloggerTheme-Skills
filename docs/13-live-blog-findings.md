@@ -51,3 +51,9 @@ From installing the game theme on a real test blog with fifteen posts, 2026-12-3
 - Social media is a LinkList widget in the footer; owner adds, removes, or reorders networks without code.
 - Sidebar is optional per widget: owner may run zero, one, or many sidebar gadgets. Test each count.
 - Arrange sections so Blogger Layout mirrors the page: header, menu, sub menu, featured, main, sidebar, footer areas in visual order, each section named by its job. A Layout screen that does not match the page fails review.
+
+## Layout screen must draw the page
+
+- Blogger Layout renders sections using the widths and floats declared for section ids in the skin. Declare geometry for every section so the Layout screen mirrors the page: logo left and menu right on top, sub menu full width under them, featured full width, main content left with sidebar on the right, footer areas at the bottom.
+- Name section ids by position and job (header-logo, header-menu, sub-menu, featured-post, main-content, sidebar-right, footer-text, footer-menu, footer-social, footer-credit) because the id is the label the owner sees in Layout.
+- Verify by opening Layout after install and comparing it with the live page shape. Overlapping or stacked sections that do not match the page fail review.
