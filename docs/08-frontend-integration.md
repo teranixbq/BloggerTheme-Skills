@@ -46,4 +46,4 @@ Animate icons to explain state, not to decorate. Three patterns cover most theme
 - **Hamburger to close:** three bars built from spans, outer bars rotate into an X and the middle bar fades. The drawer slides with a max-height or transform transition at the same duration.
 - **Press feedback:** icon buttons scale slightly on hover and press. Small, fast, and identical across the header.
 
-Keep durations between 200 and 450 milliseconds, use one easing curve, and turn all of it off under `prefers-reduced-motion: reduce`. Light mode and dark mode both get designed headers: a header that stays black in light mode reads as unfinished, so flip the header surface with the theme unless the brand bar is deliberately constant.
+Keep durations between 200 and 450 milliseconds, use one easing curve, and turn all of it off under `prefers-reduced-motion: reduce`. Design the header for both modes on purpose. A constant colored brand bar in both modes is a valid identity choice, and it keeps the palette from going rigid all white in light mode. What reads as unfinished is a header nobody decided about, not a dark bar that was chosen.
