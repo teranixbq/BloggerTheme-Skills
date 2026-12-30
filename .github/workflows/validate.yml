@@ -16,6 +16,7 @@ jobs:
         run: |
           python3 skills/blogger-theme/scripts/validate_blogger_theme.py skills/blogger-theme/templates/starter-theme.xml
           for theme in examples/*/*.xml; do
+            [ -e "$theme" ] || continue
             python3 skills/blogger-theme/scripts/validate_blogger_theme.py "$theme"
           done
       - name: Run validator tests
