@@ -36,3 +36,12 @@
 
 ## Spacing and design
 - Spacing/padding/margin/sizes first: one scale (8/16/24/32/48), nothing touches, shorthand resets checked, explicit text color on every surface, both light/dark designed, constant colored brand bar allowed, no gradient text/glow/glass defaults, system sans default, bundled SVG icons with state animation, share icon-only.
+
+## Comments in detail
+- Hierarchy must be readable at a glance: original comment vs reply. Replies hidden per parent behind "Lihat N balasan"; expanding shows replies nested inward with a left accent line marking they belong to that parent. Never hide all comments behind one toggle.
+- Minimalist and space-saving: no big empty cards, thin separators, small round avatars (32px, object-fit cover, never ovals), name and date on one line with a gap (never glued), font about 14.5-15px.
+- Blogger markup traps: flex on `.comment` turns the replies list into a side column (use block); duplicate "Balasan/Balas" labels must be deduplicated without hiding `.comment-reply` (that removes the reply action); one-level threading means replies have no Balas of their own.
+- Clicking Balas shows a "Membalas @name" tag chip near the form; the form is an iframe, so the tag cannot be typed into the input automatically.
+- Security: links inside comment bodies automatically become plain text so nobody can spam innerlinks, including comments loaded later (MutationObserver).
+- Remove duplicate chrome: the "Posting Komentar" heading/card and the empty form card border/padding; keep only the compact "Masukkan Komentar" input. Dark mode: comment input dark too.
+- Static pages: no comments by default.
