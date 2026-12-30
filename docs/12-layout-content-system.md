@@ -2,6 +2,8 @@
 
 Learned from the FlowMinima template build session, 2026-05-06.
 
+Scope first: these notes serve a real Blogger blog template, not a landing page. The non negotiable core is the Blog widget rendering posts on the homepage, label, search, and archive views, a single post page with comments, static pages, pager navigation, and a 404 view. Hero sections, collections, and other homepage blocks are additions around that core, never a replacement for it. A theme whose homepage looks finished but whose post page, comments, or pager are missing is not a blog template.
+
 A freshly uploaded custom theme often shows an empty homepage. That is usually not a bug. The XML is only the visual shell. Real content enters through two mechanisms: Layout widgets the owner edits, and blog posts the theme loops over. A theme that does not plan for both ships looking broken.
 
 ## Widgets versus posts

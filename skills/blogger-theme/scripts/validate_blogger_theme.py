@@ -119,6 +119,12 @@ def main() -> int:
         warnings.append("no data:view.isError branch: the 404 page is unhandled")
     if "data:posts.empty" not in text:
         warnings.append("no data:posts.empty branch: empty search results are unhandled")
+    if "comments" not in text:
+        warnings.append("no comments markup: the single post page has no comment section")
+    if "olderPageUrl" not in text and "newerPageUrl" not in text:
+        warnings.append("no pager links: readers cannot move between post list pages")
+    if "data:view.isLabelSearch" not in text and "data:view.isSearch" not in text:
+        warnings.append("no label or search view handling: archive pages use the default list")
 
     for warn in warnings:
         print(f"WARN: {warn}")

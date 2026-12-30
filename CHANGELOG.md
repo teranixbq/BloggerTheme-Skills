@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Clarified scope: themes are real blog templates with post loop, post page, comments, label, search, archive, static pages, pager, and 404. Validator now warns when comments, pager links, or label and search view handling are missing.
+
 - Added layout and content system notes from the FlowMinima build session: widgets versus posts, smart fallback, label driven sections, setup order, locked widget and image wrapper gotchas. Multiple Blog widgets per template remains unverified on a real blog.
 
 - Added design rules learned from the SGeemu game theme prototype: screenshot-first process, realistic dummy content, single navbar with contextual sub menu, segmented sub menu control, spacing scale, mobile type scale, designed light and dark modes with a constant brand bar, bundled SVG icons with state animation. Prototype only, not yet verified on a live Blogger blog.
