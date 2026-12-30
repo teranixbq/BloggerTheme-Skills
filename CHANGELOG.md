@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Verified on a live Blogger test blog (sgeemu-dummy-test.blogspot.com, 2026-12-30): theme saved via Edit HTML after Restore upload was refused, homepage, long post with table and comments, label page, and pager all render. Restore upload refusal is a known install path limit to document.
+
 - Clarified scope: themes are real blog templates with post loop, post page, comments, label, search, archive, static pages, pager, and 404. Validator now warns when comments, pager links, or label and search view handling are missing.
 
 - Added layout and content system notes from the FlowMinima build session: widgets versus posts, smart fallback, label driven sections, setup order, locked widget and image wrapper gotchas. Multiple Blog widgets per template remains unverified on a real blog.
