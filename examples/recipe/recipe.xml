@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<!--
+  Recipe v1.0.0
+  A recipe niche Blogger theme: warm cards, category labels, search, printable post pages, and ingredient list styling.
+  Install via Theme, dropdown, Edit HTML. Back up the old theme first.
+-->
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='recipe.xml' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<title><data:view.title.escaped/></title>
+<b:include data='blog' name='all-head-content'/>
+<b:skin><![CDATA[
+/*
+<Group description="Colors" selector="body">
+  <Variable name="body.background.color" description="Background" type="color" default="#fff8f0"/>
+  <Variable name="body.text.color" description="Text" type="color" default="#2b2118"/>
+  <Variable name="accent.color" description="Accent" type="color" default="#c2410c"/>
+  <Variable name="accent2.color" description="Second accent" type="color" default="#15803d"/>
+</Group>
+<Group description="Layout" selector=".page">
+  <Variable name="page.width" description="Page width" type="length" default="1120px" min="700px" max="1400px"/>
+</Group>
+*/
+:root{
+  --bg:$(body.background.color);--ink:$(body.text.color);
+  --accent:$(accent.color);--accent2:$(accent2.color);
+  --surface:#ffffff;--muted:#7c6a5a;--line:#f0e0cf;--chip:#ffedd5;
+  --font:16.5px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
+  --title-font:800 2.3rem/1.1 system-ui,sans-serif;--title-spacing:-.02em;--head-align:center;
+  --rule:1px solid var(--line);--radius:14px;--cols:minmax(0,1fr) 300px;--post-cols:repeat(auto-fill,minmax(260px,1fr));
+}
+body.dark{--bg:#1c1510;--ink:#f3e9dc;--surface:#271d15;--muted:#bfae9c;--line:#3d2f22;--chip:#3a2a1a;--accent:#fb923c;}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--font);transition:background .25s,color .25s}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+.page{max-width:$(page.width);margin:0 auto;padding:0 20px}
+.topbar{background:var(--ink);color:var(--bg);font-size:.82rem}
+.topbar .page{display:flex;justify-content:space-between;gap:16px;padding-top:7px;padding-bottom:7px}
+.topbar a{color:inherit}
+.site-head{padding:28px 0 18px;text-align:var(--head-align)}
+.site-head h1{margin:0;font:var(--title-font);letter-spacing:var(--title-spacing)}
+.site-head h1 a{color:var(--ink)}
+.site-head p{margin:6px 0 0;color:var(--muted)}
+.nav{border-top:var(--rule);border-bottom:var(--rule);position:sticky;top:0;background:var(--bg);z-index:20}
+.nav .page{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a{color:var(--ink);font-weight:600;font-size:.95rem}
+.search{margin-left:auto;display:flex;gap:6px}
+.search input{padding:7px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink)}
+.search button,.btn{padding:7px 14px;border:0;border-radius:var(--radius);background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+.mode-toggle{background:none;border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);padding:6px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+.layout{display:grid;grid-template-columns:var(--cols);gap:36px;padding:32px 0 48px;align-items:start}
+.posts{display:grid;grid-template-columns:var(--post-cols);gap:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card .thumb{aspect-ratio:16/9;overflow:hidden;background:var(--chip)}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{margin:0;font-size:1.25rem;line-height:1.35}
+.card h2 a{color:var(--ink)}
+.meta{color:var(--muted);font-size:.85rem;display:flex;gap:10px;flex-wrap:wrap}
+.snippet{color:var(--muted);margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.chip{background:var(--chip);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600}
+.ad-slot{border:1px dashed var(--line);border-radius:var(--radius);min-height:90px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;margin:0 0 26px;background:var(--surface)}
+.sidebar{position:sticky;top:76px;display:flex;flex-direction:column;gap:26px}
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.widget h2,.widget h3{margin:0 0 12px;font-size:1rem;text-transform:uppercase;letter-spacing:.06em}
+.widget ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+.article h1{margin:0 0 10px;line-height:1.25}
+.post-body{font-size:1.06rem}
+.post-body img{border-radius:var(--radius);margin:18px auto}
+.post-body h2,.post-body h3{margin-top:1.6em}
+.toc{border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:22px 0;background:var(--bg)}
+.toc strong{display:block;margin-bottom:8px}
+.toc ol{margin:0;padding-left:20px}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
+.share a,.share button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:var(--radius);padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.related{margin-top:34px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:30px}
+.site-foot{border-top:var(--rule);padding:28px 0 40px;color:var(--muted);font-size:.92rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{{position:static}}
+  .search{margin-left:0;width:100%}
+  .search input{flex:1}
+  .article{padding:22px}
+}
+@media print{.nav,.sidebar,.share,.site-foot,.ad-slot{display:none}.layout{grid-template-columns:1fr}}
+
+.post-body ul{background:var(--chip);border-radius:var(--radius);padding:18px 18px 18px 38px}.post-body ol li{margin-bottom:10px}
+
+]]></b:skin>
+<b:template-skin><![CDATA[
+body#layout .ad-slot,body#layout .sidebar,body#layout .nav{position:static}
+]]></b:template-skin>
+</head>
+<body>
+<div class='topbar'><div class='page'><span><data:blog.title/></span><button class='mode-toggle' id='mode-toggle' type='button'>MODE: LIGHT</button></div></div>
+<header class='page site-head'>
+  <b:section id='header' maxwidgets='1' showaddelement='no'>
+    <b:widget id='Header1' title='Header' type='Header' version='2' visible='true'>
+      <b:includable id='main'>
+        <h1><a expr:href='data:blog.homepageUrl'><data:title/></a></h1>
+        <b:if cond='data:description'><p><data:description/></p></b:if>
+      </b:includable>
+    </b:widget>
+  </b:section>
+</header>
+<nav aria-label='Main menu' class='nav'><div class='page'>
+  <a expr:href='data:blog.homepageUrl'>Home</a>
+  <b:section id='menu' maxwidgets='1' showaddelement='no'>
+    <b:widget id='LinkList1' title='Menu' type='LinkList' version='2' visible='true'>
+      <b:includable id='main'>
+        <ul><b:loop values='data:links' var='link'><li><a expr:href='data:link.target'><data:link.name/></a></li></b:loop></ul>
+      </b:includable>
+    </b:widget>
+  </b:section>
+  <form action='/search' class='search' method='get' role='search'>
+    <input aria-label='Search articles' name='q' placeholder='Search...' type='search'/>
+    <button type='submit'>Search</button>
+  </form>
+</div></nav>
+<main class='page'>
+  
+    <b:section class='ad-slot' id='adTop' maxwidgets='1' showaddelement='yes'>
+      <b:widget id='adTopWidget' title='Ad slot: above content' type='HTML' version='2' visible='true'>
+        <b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
+        <b:includable id='main'><data:content/></b:includable>
+      </b:widget>
+    </b:section>
+  <div class='layout'>
+    <div>
+    <b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+        <b:includable id='main'>
+          <b:if cond='data:view.isError'>
+            <div class='article'><h1>Page not found</h1><p><a expr:href='data:blog.homepageUrl'>Back to the homepage</a></p></div>
+          <b:elseif cond='data:view.isSingleItem'/>
+            <b:loop values='data:posts' var='post'>
+              <article class='article'>
+                <nav aria-label='Breadcrumb' class='meta'><a expr:href='data:blog.homepageUrl'>Home</a><span>/</span><span><data:post.title/></span></nav>
+                <h1><data:post.title/></h1>
+                <div class='meta'><span><data:post.author/></span><span><data:post.date/></span></div>
+                
+                <div class='post-body'><data:post.body/></div>
+                <div class='chips'><b:loop values='data:post.labels' var='label'><a class='chip' expr:href='data:label.url'><data:label.name/></a></b:loop></div>
+                <div class='share'>
+                  <a expr:href='&quot;https://wa.me/?text=&quot; + data:post.title + &quot; &quot; + data:post.url' rel='noopener' target='_blank'>WhatsApp</a>
+                  <a expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='noopener' target='_blank'>Facebook</a>
+                  <button id='copy-link' type='button'>Copy link</button>
+                  <button onclick='window.print()' type='button'>Print recipe</button>
+                </div>
+                <b:include data='post' name='commentPicker'/>
+                
+              <div class='related' hidden='hidden' id='related'>
+                <h2>Related posts</h2>
+                <div class='related-grid' id='related-grid'/>
+              </div>
+              </article>
+            </b:loop>
+          <b:else/>
+            <b:if cond='data:posts.empty'><div class='article'><h1>Nothing found</h1><p>Try another keyword, or <a expr:href='data:blog.homepageUrl'>see the latest posts</a>.</p></div></b:if>
+            <div class='posts'>
+              <b:loop values='data:posts' var='post'>
+                <article class='card'>
+                  <b:if cond='data:post.featuredImage'>
+                    <a class='thumb' expr:href='data:post.url'><img alt='' expr:src='data:post.featuredImage' loading='lazy'/></a>
+                  </b:if>
+                  <div class='body'>
+                    <div class='meta'><span><data:post.date/></span><span><data:post.author/></span></div>
+                    <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+                    <p class='snippet'><data:post.snippets.short/></p>
+                    <div class='chips'><b:loop values='data:post.labels' var='label'><a class='chip' expr:href='data:label.url'><data:label.name/></a></b:loop></div>
+                  </div>
+                </article>
+              </b:loop>
+            </div>
+            <nav aria-label='Page navigation' class='pager'>
+              <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>Newer posts</a></b:if>
+              <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Older posts</a></b:if>
+            </nav>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section></div>
+    
+    <aside class='sidebar'>
+      <b:section class='sidebar' id='sidebar' showaddelement='yes'>
+        <b:widget id='Label1' title='Topics' type='Label' version='2' visible='true'/>
+        <b:widget id='PopularPosts1' title='Most Read' type='PopularPosts' version='2' visible='true'/>
+        <b:widget id='BlogArchive1' title='Archive' type='BlogArchive' version='2' visible='true'/>
+      </b:section>
+    </aside>
+  </div>
+  
+    <b:section class='ad-slot' id='adBottom' maxwidgets='1' showaddelement='yes'>
+      <b:widget id='adBottomWidget' title='Ad slot: below content' type='HTML' version='2' visible='true'>
+        <b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
+        <b:includable id='main'><data:content/></b:includable>
+      </b:widget>
+    </b:section>
+</main>
+<footer class='site-foot'><div class='page'>
+  <b:section id='footer' maxwidgets='1' showaddelement='yes'>
+    <b:widget id='Text1' title='Footer text' type='Text' version='2' visible='true'>
+      <b:widget-settings><b:widget-setting name='content'>Built with the Recipe example theme.</b:widget-setting></b:widget-settings>
+      <b:includable id='main'><p><data:content/></p></b:includable>
+    </b:widget>
+  </b:section>
+</div></footer>
+
+<script>
+//<![CDATA[
+(function(){
+  var key='recipe-mode',btn=document.getElementById('mode-toggle');
+  function apply(dark){document.body.classList.toggle('dark',dark);
+    if(btn)btn.textContent=dark?'MODE: DARK':'MODE: LIGHT';}
+  var saved=null;try{saved=localStorage.getItem(key);}catch(e){}
+  apply(saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if(btn)btn.addEventListener('click',function(){
+    var dark=!document.body.classList.contains('dark');apply(dark);
+    try{localStorage.setItem(key,dark?'dark':'light');}catch(e){}});
+  var copy=document.getElementById('copy-link');
+  if(copy)copy.addEventListener('click',function(){
+    if(navigator.clipboard)navigator.clipboard.writeText(location.href);
+    copy.textContent='Link copied';});
+  
+  
+    // Related posts from the blog feed, matched by the first label.
+    window.__related=function(feed){var box=document.getElementById('related'),grid=document.getElementById('related-grid');
+      if(!box||!feed.feed||!feed.feed.entry)return;var here=location.pathname,count=0;
+      feed.feed.entry.forEach(function(e){if(count>2)return;
+        var link=(e.link||[]).filter(function(l){return l.rel==='alternate';})[0];
+        if(!link||link.href.indexOf(here)>-1)return;
+        var card=document.createElement('article');card.className='card';
+        var body=document.createElement('div');body.className='body';
+        var h=document.createElement('h2'),a=document.createElement('a');
+        a.href=link.href;a.textContent=e.title.$t;h.appendChild(a);body.appendChild(h);
+        card.appendChild(body);grid.appendChild(card);count++;});
+      if(count)box.hidden=false;};
+    (function(){var chip=document.querySelector('.article .chip');if(!chip)return;
+      var label=encodeURIComponent(chip.textContent.trim());
+      var s=document.createElement('script');
+      s.src='/feeds/posts/default/-/'+label+'?alt=json-in-script&max-results=6&callback=__related';
+      document.body.appendChild(s);})();
+})();
+//]]>
+</script>
+</body>
+</html>

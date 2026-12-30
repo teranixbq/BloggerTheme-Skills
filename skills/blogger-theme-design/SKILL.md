@@ -1,0 +1,64 @@
+---
+name: blogger-theme-design
+description: "Design a Blogger theme with a clear reading flow, responsive layout, dark mode, and accessible typography that fits the blog niche."
+---
+
+# Blogger Theme Design
+
+Design the look and reading experience of a Blogger theme. Build the XML with the `blogger-theme` skill and check speed and meta with `blogger_seo_performance`. Run the antislop skills during design work so the result feels crafted for the blog instead of generated from a template.
+
+## Start from the reader flow
+
+- Name the reader task first: scan new posts, read one long article, browse a catalog, or find a tutorial step. Let that task choose the layout before choosing colors.
+- Pick one list pattern and commit: text list for writing blogs, cards with thumbnails for visual niches, magazine grid with one featured post for news style blogs, or table like rows for catalogs and downloads.
+- Design the post page as carefully as the homepage. Most search visitors land on a post, not the front page.
+- Sketch header, list, post, sidebar, and footer at phone width first. Blogger traffic is mostly mobile for most niches.
+
+## Typography and color
+
+- Set body text at 17px or larger with line height around 1.6 and a measure near 65 to 75 characters for articles.
+- Use one display choice with character for titles and a quiet stack for body text. Two font families maximum.
+- Define colors as Theme Designer variables: background, surface, text, muted text, accent, and border. Check contrast for text and links on both background and card surface.
+- Give the theme one signature element tied to the niche, such as a pixel border for a game blog or a ruled notebook margin for study notes. One signature, repeated with restraint, beats decoration everywhere.
+
+## Layout and responsive behavior
+
+- Use CSS grid for cards and flex for the main and sidebar columns. Collapse to one column under about 860px and move the sidebar below the posts.
+- Keep tap targets at least 44px tall, including pager links, label chips, and menu items.
+- Prevent horizontal scroll from post body content: cap images, tables, code blocks, and embeds at container width, with code scrolling inside its own box.
+- Style the gadgets the owner can add, not only the shipped widgets. Generic widget, list, and title styles keep Layout additions from breaking the design.
+- Style empty states, the 404 notice, and search with no results. Owners judge a theme by its worst page.
+
+## Dark mode
+
+- Offer dark mode through a body class toggle with the choice stored in localStorage, plus respect for `prefers-color-scheme` on first visit.
+- Drive both modes from CSS variables so one variable change flips the whole theme, including cards, widgets, borders, and code blocks.
+- Check images, embedded media, and ad slots in dark mode. A white box around every embed reads as a bug.
+- Keep the toggle reachable in the header on mobile and label it for screen readers.
+
+## Navigation and discovery
+
+- Put the menu where thumbs reach it on mobile. A simple horizontal scroll row or a disclosure button both work. A hidden menu with no visible affordance does not.
+- Show labels as chips or a sidebar list with counts, and link card labels to their label pages.
+- Add search in the header or sidebar and design the results list like the homepage list.
+- Add related or popular posts only with a real data source, such as the PopularPosts widget or label based links. Do not fake a related posts block with static links.
+
+## Accessibility checks
+
+- Keep visible focus styles on links, buttons, and the menu toggle. Never remove outlines without a replacement.
+- Check keyboard order through header, menu, cards, pager, and sidebar.
+- Do not convey category or status by color alone. Pair color with text.
+- Test at 200 percent zoom and with long Indonesian or English titles, long labels, and posts without images.
+
+## Deliver the design
+
+- Show the design at phone and desktop widths for homepage and post page before calling it done.
+- Name the variables the owner can change in Theme Designer and what each one affects.
+- State which parts are proven in a rendered preview and which still need a test blog install.
+
+## Feature tiers from the market
+
+- Standard tier users expect: sticky menu with mobile drawer, sticky sidebar, dark mode that remembers the choice, automatic table of contents, related posts, breadcrumbs, share buttons, author box, custom 404, back-to-top.
+- Monetisation tier: ad slots above, mid-article, below, in-feed, and sticky sidebar, each editable from Layout with reserved space so ads do not shift layout.
+- Differentiators by niche: label-driven post types, landing sections, full-width reading mode, bookmarks, reading time, load-more, article components (download card, pros and cons, spoiler).
+- Pick differentiators for the niche instead of shipping everything. Every feature is JavaScript the reader pays for.
