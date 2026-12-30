@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added design rules learned from the SGeemu game theme prototype: screenshot-first process, realistic dummy content, single navbar with contextual sub menu, segmented sub menu control, spacing scale, mobile type scale, designed light and dark modes with a constant brand bar, bundled SVG icons with state animation. Prototype only, not yet verified on a live Blogger blog.
+
 - Added frontend integration notes, typography and font guidance, and open licensed font packs (Plus Jakarta Sans and Inter, Latin subset woff2 with licenses). Default remains the system sans stack. Not yet verified on a live Blogger blog.
 
 - Added three example themes (magazine, minimal, recipe) and a template landscape analysis in `docs/07-template-landscape.md`, based on patterns from widely used Blogger themes. No third-party code is included.

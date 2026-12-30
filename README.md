@@ -69,6 +69,7 @@ The original research notes live in [`docs/`](docs/):
 8. [Frontend Integration](docs/08-frontend-integration.md) — CSS architecture, vanilla JavaScript versus jQuery, bundled open source SVG icons, and minification inside one XML file.
 9. [Typography and Fonts](docs/09-typography-and-fonts.md) — system sans by default, optional open licensed font packs in `fonts/`, and a desktop and mobile type scale.
 10. [Spacing and Layout](docs/10-spacing-and-layout.md) — one spacing scale for padding and margin, and the bugs that make a theme look off.
+11. [Design Rules](docs/11-design-rules.md) — checks learned by building a real game blog theme with owner screenshot review: prototype first, realistic dummy content, navigation, spacing, typography, light and dark mode, icons.
 
 ## How this repo evolves
 
