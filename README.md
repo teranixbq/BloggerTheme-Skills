@@ -71,6 +71,7 @@ The original research notes live in [`docs/`](docs/):
 10. [Spacing and Layout](docs/10-spacing-and-layout.md) — one spacing scale for padding and margin, and the bugs that make a theme look off.
 11. [Design Rules](docs/11-design-rules.md) — checks learned by building a real game blog theme with owner screenshot review: prototype first, realistic dummy content, navigation, spacing, typography, light and dark mode, icons.
 12. [Layout and Content System](docs/12-layout-content-system.md) — widgets versus posts, smart fallback demo content, label driven homepage sections, and the new blog setup order, from the FlowMinima build.
+13. [Live Blog Findings](docs/13-live-blog-findings.md) — defects only visible on a real blog: Restore refusal, default widget markup leaks, comments, footer credit, image lightbox, design fidelity.
 
 ## How this repo evolves
 

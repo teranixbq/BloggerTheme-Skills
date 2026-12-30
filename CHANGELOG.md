@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added live blog findings and redesigned the game theme to match the approved prototype: custom PopularPosts and Label includables, styled comments, footer with credit, image lightbox.
+
 - Verified on a live Blogger test blog (sgeemu-dummy-test.blogspot.com, 2026-12-30): theme saved via Edit HTML after Restore upload was refused, homepage, long post with table and comments, label page, and pager all render. Restore upload refusal is a known install path limit to document.
 
 - Clarified scope: themes are real blog templates with post loop, post page, comments, label, search, archive, static pages, pager, and 404. Validator now warns when comments, pager links, or label and search view handling are missing.
