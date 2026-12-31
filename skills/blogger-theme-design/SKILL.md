@@ -73,7 +73,7 @@ Design the look and reading experience of a Blogger theme. Build the XML with th
 - Use one spacing scale (4, 8, 12, 16, 24, 32, 48, 64) for every padding and margin. Nothing touches: header to sub menu, sub menu to content, and card to card each get a visible gap from the scale. Watch shorthand resets such as `padding: 12px 0` erasing container padding.
 - Dark mode flips variables, so never use the text color variable as a surface background. A header painted with the ink variable turns white in dark mode. Give fixed dark surfaces their own constant, and screenshot both modes at desktop and mobile widths before delivery.
 
-## Live-audit design rules (2026-12-30)
+## Live-audit design rules
 - Spacing/padding/margin/sizes first, one scale, nothing touches; Layout mirroring the web is built at the start, not patched later.
 - Prototype images desktop+mobile, light+dark, realistic dummy content before XML.
 - No gradient text/glow/glass defaults; constant colored brand bar allowed; explicit text color every surface; never paint surface with text variable.
