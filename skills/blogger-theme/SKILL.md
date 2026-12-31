@@ -113,3 +113,18 @@ Start from `templates/starter-theme.xml` in this skill folder for a new theme. R
 - Footer and visible credit are base build, not extras. Credit protection/obfuscation remains an owner decision (docs/06); do not implement locked credit or encrypted JS without it.
 - Validator must pass with 0 warnings; mechanically catchable mistakes become validator checks plus tests.
 - Accumulated append-only CSS/JS overrides silently break fixes: grep duplicate selectors/handlers before editing; verify appended CSS is inside the skin CDATA.
+
+## Global theme delivery rules
+
+- Before presenting a theme as done, review the live result yourself at desktop width in light and dark mode and judge the style, not only whether features work. Report defects plainly.
+- Ask the user design and structure questions before building a new theme, preview desktop and mobile first, and build a genuinely different concept and structure from previous themes. Never recolor-copy a previous theme.
+- Dark mode must visibly flip through CSS variables. Never force light colors with `!important` over dark variables, and verify the toggle icon stays visible and changes state in dark mode.
+- A logo image with its own background reads as a pasted sticker. Prefer a transparent wordmark at proper size, with a dark-mode variant; keep header height proportional to its content.
+- Hero and dummy images must be relevant and sharp; a blurry irrelevant featured image destroys the whole page. Keep hero text concise with readable line length.
+- Cards need a real surface, padding, and spacing; a grid must fill its columns or center fewer cards. Excerpts must not start with dummy disclaimers and must truncate on word boundaries.
+- Very long posts trigger Blogger auto-pagination, so the homepage may show far fewer posts than the setting. Warn the user and design the grid for the actual count.
+- Article column must use the container width without a huge empty gutter. Clean default sidebar and footer widgets after install: empty popular posts, glued archive counts, unstyled search, report/profile boxes, duplicate attribution/copyright.
+- Sections must be siblings, never nested inside a widget includable or wrapped in view conditionals; nested sections make Restore reject the theme. Hide view-only sections with body view classes.
+- Header logo rendering needs `data:image` in the Header includable. Menu links inside a widget need flex gap on the widget, not only on the nav wrapper.
+- FeaturedPost default markup layers image over text; verify title and snippet are visibly rendered, not only present in the page.
+- Verify the selected blog name before editing in multi-blog accounts, and verify mobile on a real narrow viewport before claiming responsiveness.
