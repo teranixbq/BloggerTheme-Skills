@@ -11,7 +11,7 @@ Start from `templates/starter-theme.xml` in this skill folder for a new theme. R
 
 ## Decide the job first
 
-- Ask what the blog is for, who reads it, and which pages matter when the user has not said. A magazine, a portfolio, a tutorial blog, and a shop catalog need different list layouts.
+- Ask what the blog is for, who reads it, and which pages matter when the user has not said. Different blog purposes need different list layouts.
 - Separate three jobs and name which one you are doing: build from scratch, convert an HTML design, or edit an existing theme.
 - When editing an existing theme, keep every section id and widget id unchanged unless the user accepts losing that widget and its settings. Renaming `Blog1`, `Header1`, or a sidebar widget id deletes the old widget on save.
 - Back up before replacing a live theme. Tell the user to download the current theme first (Theme, then the dropdown, then Backup), and test on a throwaway blog when the change is large.

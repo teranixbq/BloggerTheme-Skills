@@ -10,7 +10,7 @@ Design the look and reading experience of a Blogger theme. Build the XML with th
 ## Start from the reader flow
 
 - Name the reader task first: scan new posts, read one long article, browse a catalog, or find a tutorial step. Let that task choose the layout before choosing colors.
-- Pick one list pattern and commit: text list for writing blogs, cards with thumbnails for visual niches, magazine grid with one featured post for news style blogs, or table like rows for catalogs and downloads.
+- Pick one list pattern and commit: text list, cards with thumbnails, grid with one featured post, or table like rows.
 - Design the post page as carefully as the homepage. Most search visitors land on a post, not the front page.
 - Sketch header, list, post, sidebar, and footer at phone width first. Blogger traffic is mostly mobile for most niches.
 
@@ -19,7 +19,7 @@ Design the look and reading experience of a Blogger theme. Build the XML with th
 - Set body text at 17px or larger with line height around 1.6 and a measure near 65 to 75 characters for articles.
 - Use one display choice with character for titles and a quiet stack for body text. Two font families maximum.
 - Define colors as Theme Designer variables: background, surface, text, muted text, accent, and border. Check contrast for text and links on both background and card surface.
-- Give the theme one signature element tied to the niche, such as a pixel border for a game blog or a ruled notebook margin for study notes. One signature, repeated with restraint, beats decoration everywhere.
+- Give the theme one signature element tied to the niche, repeated with restraint. One signature, repeated with restraint, beats decoration everywhere.
 
 ## Layout and responsive behavior
 
@@ -69,7 +69,7 @@ Design the look and reading experience of a Blogger theme. Build the XML with th
 - Set headline sizes per breakpoint: featured headline about 34px desktop and 22px mobile, post title about 42px and 27px, row title about 20px and 15px. Desktop sizes pasted onto a phone break the layout.
 - On mobile, shrink the header with the type: smaller logo, icon-only search button, category row that scrolls sideways, and padding that never lets content touch the screen edge.
 - Ship one navigation bar. A main menu plus a second category bar repeating the same labels is clutter, not structure. Categories belong in the menu, the sidebar topic list, or the article labels, not in a duplicate strip under the header.
-- Header pattern for game and news blogs, from media references such as GGWP, ONE Esports, IGN, and Eurogamer: one slim bar, logo left, at most six menu items, icon buttons right for search and dark mode, active item marked with an underline. No large search box in the bar. On mobile the menu collapses behind a hamburger into a drawer that holds the search field and the menu list.
+- Header pattern: one slim bar, logo left, at most six menu items, icon buttons right for search and dark mode, active item marked with an underline. No large search box in the bar. On mobile the menu collapses behind a hamburger into a drawer that holds the search field and the menu list.
 - Use one spacing scale (4, 8, 12, 16, 24, 32, 48, 64) for every padding and margin. Nothing touches: header to sub menu, sub menu to content, and card to card each get a visible gap from the scale. Watch shorthand resets such as `padding: 12px 0` erasing container padding.
 - Dark mode flips variables, so never use the text color variable as a surface background. A header painted with the ink variable turns white in dark mode. Give fixed dark surfaces their own constant, and screenshot both modes at desktop and mobile widths before delivery.
 
