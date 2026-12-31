@@ -114,18 +114,13 @@ Start from `templates/starter-theme.xml` in this skill folder for a new theme. R
 - Validator must pass with 0 warnings; mechanically catchable mistakes become validator checks plus tests.
 - Accumulated append-only CSS/JS overrides silently break fixes: grep duplicate selectors/handlers before editing; verify appended CSS is inside the skin CDATA.
 
-## Global theme delivery rules
+## Problems found by comparing themes, and their solutions
 
-- Before presenting a theme as done, review the live result yourself at desktop width in light and dark mode and judge the style, not only whether features work. Report defects plainly.
-- Ask the user design and structure questions before building a new theme, preview desktop and mobile first, and build a genuinely different concept and structure from previous themes. Never recolor-copy a previous theme.
-- Dark mode must visibly flip through CSS variables. Never force light colors with `!important` over dark variables, and verify the toggle icon stays visible and changes state in dark mode.
-- A logo image with its own background reads as a pasted sticker. Prefer a transparent wordmark at proper size, with a dark-mode variant; keep header height proportional to its content.
-- Hero and dummy images must be relevant and sharp; a blurry irrelevant featured image destroys the whole page. Keep hero text concise with readable line length.
-- Cards need a real surface, padding, and spacing; a grid must fill its columns or center fewer cards. Excerpts must not start with dummy disclaimers and must truncate on word boundaries.
-- Very long posts trigger Blogger auto-pagination, so the homepage may show far fewer posts than the setting. Warn the user and design the grid for the actual count.
-- Article column must use the container width without a huge empty gutter. Clean default sidebar and footer widgets after install: empty popular posts, glued archive counts, unstyled search, report/profile boxes, duplicate attribution/copyright.
-- Sections must be siblings, never nested inside a widget includable or wrapped in view conditionals; nested sections make Restore reject the theme. Hide view-only sections with body view classes.
-- Header logo rendering needs `data:image` in the Header includable. Menu links inside a widget need flex gap on the widget, not only on the nav wrapper.
-- FeaturedPost default markup layers image over text; verify title and snippet are visibly rendered, not only present in the page.
-- Verify the selected blog name before editing in multi-blog accounts, and verify mobile on a real narrow viewport before claiming responsiveness.
-- When applying the skills to theme A and theme B produces something strange or different, find what actually differs between the two themes first, then clarify that difference in the skills as a general rule. Do not record a one-theme symptom as a design-specific rule.
+- Problem: a theme can pass feature checks while looking unfinished. Solution: review the live result yourself in light and dark mode and judge the style before presenting it; report defects plainly.
+- Problem: reusing a previous theme structure makes every new theme feel the same and breaks its dark mode. Solution: ask design and structure questions first, preview desktop and mobile, build a different concept, and flip dark mode through CSS variables without forcing light colors.
+- Problem: logo, hero, and dummy images with wrong subject, low resolution, or their own background make the design look broken. Solution: use a transparent wordmark and relevant sharp images; keep hero text concise.
+- Problem: grids and article columns leave dead empty space, and very long posts trigger Blogger auto-pagination. Solution: give cards real surfaces, fill or center grid columns, use the container width, and design for the actual posts-per-page count.
+- Problem: default sidebar and footer widgets leak empty, glued, or duplicate content. Solution: clean or remove them after install and verify the live page.
+- Problem: nested or conditional sections make Restore reject the theme, title-only Header markup drops the logo, and FeaturedPost markup layers image over text. Solution: keep sections as siblings, hide view-only sections with body classes, render `data:image`, and verify featured title and snippet are visibly rendered.
+- Problem: editing the wrong blog in a multi-blog account, or claiming mobile works without checking. Solution: verify the selected blog name before editing and verify a real narrow viewport.
+- When applying the skills to theme A and theme B produces something strange or different, find the actual problem and its solution first, then record that problem and solution as a general rule. Do not write both themes' symptoms into the global skills.
