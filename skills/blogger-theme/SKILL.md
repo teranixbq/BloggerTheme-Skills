@@ -128,3 +128,4 @@ Start from `templates/starter-theme.xml` in this skill folder for a new theme. R
 - Header logo rendering needs `data:image` in the Header includable. Menu links inside a widget need flex gap on the widget, not only on the nav wrapper.
 - FeaturedPost default markup layers image over text; verify title and snippet are visibly rendered, not only present in the page.
 - Verify the selected blog name before editing in multi-blog accounts, and verify mobile on a real narrow viewport before claiming responsiveness.
+- When applying the skills to theme A and theme B produces something strange or different, find what actually differs between the two themes first, then clarify that difference in the skills as a general rule. Do not record a one-theme symptom as a design-specific rule.
