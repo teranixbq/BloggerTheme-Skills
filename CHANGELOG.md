@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added desktop web screenshot example for the travel magazine theme.
+
 - 2026-12-30: Live-audit rules recorded in the skills from live theme testing.
 
 - Added live blog findings and redesigned the game theme to match the approved prototype: custom PopularPosts and Label includables, styled comments, footer with credit, image lightbox.
